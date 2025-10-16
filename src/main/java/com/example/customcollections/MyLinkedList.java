@@ -1,22 +1,22 @@
 package com.example.customcollections;
 
-public class MyLinkedList {
-    private static class Node {
-        Object value;
-        Node next;
-        Node prev;
+public class MyLinkedList<T> {
+    private static class Node<T> {
+        T value;
+        Node<T> next;
+        Node<T> prev;
 
-        Node(Object value) {
+        Node(T value) {
             this.value = value;
         }
     }
 
-    private Node head;
-    private Node tail;
+    private Node<T> head;
+    private Node<T> tail;
     private int size;
 
-    public void add(Object value) {
-        Node newNode = new Node(value);
+    public void add(T value) {
+        Node<T> newNode = new Node<>(value);
         if (head == null) {
             head = tail = newNode;
         } else {
@@ -27,15 +27,15 @@ public class MyLinkedList {
         size++;
     }
 
-    public Object get(int index) {
+    public T get(int index) {
         checkIndex(index);
-        Node current = getNode(index);
+        Node<T> current = getNode(index);
         return current.value;
     }
 
     public void remove(int index) {
         checkIndex(index);
-        Node current = getNode(index);
+        Node<T> current = getNode(index);
 
         if (current.prev != null) {
             current.prev.next = current.next;
@@ -52,7 +52,8 @@ public class MyLinkedList {
     }
 
     public void clear() {
-        head = tail = null;
+        head = null;
+        tail = null;
         size = 0;
     }
 
@@ -60,14 +61,18 @@ public class MyLinkedList {
         return size;
     }
 
-    private Node getNode(int index) {
-        Node current;
+    private Node<T> getNode(int index) {
+        Node<T> current;
         if (index < size / 2) {
             current = head;
-            for (int i = 0; i < index; i++) current = current.next;
+            for (int i = 0; i < index; i++) {
+                current = current.next;
+            }
         } else {
             current = tail;
-            for (int i = size - 1; i > index; i--) current = current.prev;
+            for (int i = size - 1; i > index; i--) {
+                current = current.prev;
+            }
         }
         return current;
     }

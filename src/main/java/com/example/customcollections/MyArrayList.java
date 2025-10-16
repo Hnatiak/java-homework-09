@@ -1,32 +1,24 @@
 package com.example.customcollections;
 
-public class MyArrayList {
+public class MyArrayList<T> {
     private Object[] elements;
     private int size;
 
     public MyArrayList() {
         elements = new Object[10];
-        size = 0;
     }
 
-    public void add(Object value) {
+    public void add(T value) {
         if (size == elements.length) {
             resize();
         }
         elements[size++] = value;
     }
 
-    private void resize() {
-        Object[] newArr = new Object[elements.length * 2];
-        for (int i = 0; i < elements.length; i++) {
-            newArr[i] = elements[i];
-        }
-        elements = newArr;
-    }
-
-    public Object get(int index) {
+    @SuppressWarnings("unchecked")
+    public T get(int index) {
         checkIndex(index);
-        return elements[index];
+        return (T) elements[index];
     }
 
     public void remove(int index) {
@@ -44,6 +36,14 @@ public class MyArrayList {
 
     public int size() {
         return size;
+    }
+
+    private void resize() {
+        Object[] newArr = new Object[elements.length * 2];
+        for (int i = 0; i < elements.length; i++) {
+            newArr[i] = elements[i];
+        }
+        elements = newArr;
     }
 
     private void checkIndex(int index) {

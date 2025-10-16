@@ -1,40 +1,41 @@
 package com.example.customcollections;
 
-public class MyHashMap {
-    private static class Node {
-        Object key;
-        Object value;
-        Node next;
+public class MyHashMap<K, V> {
+    private static class Node<K, V> {
+        K key;
+        V value;
+        Node<K, V> next;
 
-        Node(Object key, Object value) {
+        Node(K key, V value) {
             this.key = key;
             this.value = value;
         }
     }
 
-    private Node[] buckets;
+    private Node<K, V>[] buckets;
     private int size;
     private static final int CAPACITY = 16;
 
+    @SuppressWarnings("unchecked")
     public MyHashMap() {
-        buckets = new Node[CAPACITY];
+        buckets = (Node<K, V>[]) new Node[CAPACITY];
     }
 
-    private int hash(Object key) {
+    private int hash(K key) {
         return (key == null) ? 0 : Math.abs(key.hashCode() % CAPACITY);
     }
 
-    public void put(Object key, Object value) {
+    public void put(K key, V value) {
         int index = hash(key);
-        Node current = buckets[index];
+        Node<K, V> current = buckets[index];
 
         if (current == null) {
-            buckets[index] = new Node(key, value);
+            buckets[index] = new Node<>(key, value);
             size++;
             return;
         }
 
-        Node prev = null;
+        Node<K, V> prev = null;
         while (current != null) {
             if ((key == null && current.key == null) || (key != null && key.equals(current.key))) {
                 current.value = value;
@@ -43,13 +44,14 @@ public class MyHashMap {
             prev = current;
             current = current.next;
         }
-        prev.next = new Node(key, value);
+
+        prev.next = new Node<>(key, value);
         size++;
     }
 
-    public Object get(Object key) {
+    public V get(K key) {
         int index = hash(key);
-        Node current = buckets[index];
+        Node<K, V> current = buckets[index];
         while (current != null) {
             if ((key == null && current.key == null) || (key != null && key.equals(current.key))) {
                 return current.value;
@@ -59,10 +61,10 @@ public class MyHashMap {
         return null;
     }
 
-    public void remove(Object key) {
+    public void remove(K key) {
         int index = hash(key);
-        Node current = buckets[index];
-        Node prev = null;
+        Node<K, V> current = buckets[index];
+        Node<K, V> prev = null;
 
         while (current != null) {
             if ((key == null && current.key == null) || (key != null && key.equals(current.key))) {
@@ -79,8 +81,9 @@ public class MyHashMap {
         }
     }
 
+    @SuppressWarnings("unchecked")
     public void clear() {
-        buckets = new Node[CAPACITY];
+        buckets = (Node<K, V>[]) new Node[CAPACITY];
         size = 0;
     }
 

@@ -1,6 +1,6 @@
 package com.example.customcollections;
 
-public class MyStack {
+public class MyStack<T> {
     private Object[] elements;
     private int size;
 
@@ -8,21 +8,28 @@ public class MyStack {
         elements = new Object[10];
     }
 
-    public void push(Object value) {
+    public void push(T value) {
         if (size == elements.length) {
             resize();
         }
         elements[size++] = value;
     }
 
-    public Object peek() {
-        if (size == 0) return null;
-        return elements[size - 1];
+    public T peek() {
+        if (size == 0) {
+            return null;
+        }
+        @SuppressWarnings("unchecked")
+        T value = (T) elements[size - 1];
+        return value;
     }
 
-    public Object pop() {
-        if (size == 0) return null;
-        Object value = elements[--size];
+    public T pop() {
+        if (size == 0) {
+            return null;
+        }
+        @SuppressWarnings("unchecked")
+        T value = (T) elements[--size];
         elements[size] = null;
         return value;
     }
@@ -46,7 +53,9 @@ public class MyStack {
 
     private void resize() {
         Object[] newArr = new Object[elements.length * 2];
-        for (int i = 0; i < elements.length; i++) newArr[i] = elements[i];
+        for (int i = 0; i < elements.length; i++) {
+            newArr[i] = elements[i];
+        }
         elements = newArr;
     }
 

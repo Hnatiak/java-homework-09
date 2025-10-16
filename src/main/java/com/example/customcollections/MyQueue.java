@@ -1,21 +1,21 @@
 package com.example.customcollections;
 
-public class MyQueue {
-    private static class Node {
-        Object value;
-        Node next;
+public class MyQueue<T> {
+    private static class Node<T> {
+        T value;
+        Node<T> next;
 
-        Node(Object value) {
+        Node(T value) {
             this.value = value;
         }
     }
 
-    private Node head;
-    private Node tail;
+    private Node<T> head;
+    private Node<T> tail;
     private int size;
 
-    public void add(Object value) {
-        Node newNode = new Node(value);
+    public void add(T value) {
+        Node<T> newNode = new Node<>(value);
         if (tail != null) {
             tail.next = newNode;
         } else {
@@ -25,22 +25,29 @@ public class MyQueue {
         size++;
     }
 
-    public Object peek() {
-        if (head == null) return null;
+    public T peek() {
+        if (head == null) {
+            return null;
+        }
         return head.value;
     }
 
-    public Object poll() {
-        if (head == null) return null;
-        Object value = head.value;
+    public T poll() {
+        if (head == null) {
+            return null;
+        }
+        T value = head.value;
         head = head.next;
-        if (head == null) tail = null;
+        if (head == null) {
+            tail = null;
+        }
         size--;
         return value;
     }
 
     public void clear() {
-        head = tail = null;
+        head = null;
+        tail = null;
         size = 0;
     }
 
